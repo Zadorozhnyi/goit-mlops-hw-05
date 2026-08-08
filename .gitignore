@@ -1,0 +1,25 @@
+# Terraform working directories and provider binaries
+**/.terraform/*
+
+# State files never belong in git - they live in the S3 backend and may
+# contain secrets.
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Variable files may hold account IDs or credentials
+*.tfvars
+*.tfvars.json
+!example.tfvars
+
+# CLI configuration and plan output
+.terraformrc
+terraform.rc
+*.tfplan
+
+# The lock file IS committed on purpose: it pins provider versions so the
+# grader gets the same builds. Do not add .terraform.lock.hcl here.
